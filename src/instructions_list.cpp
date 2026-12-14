@@ -35,6 +35,7 @@ void Arisu::set_encode(int enc) {
         {"\xe3\x82\xaf\xe3\x82\xa8\xe3\x82\xb9\xe3\x83\x88\xe5\xae\x8c\xe4\xba\x86\xe3\x81\xa7\xe3\x81\x99\xef\xbc\x81", IFN0BACK}, // クエスト完了です！
     };
     INSTRUCTIONS = inst_ascii;
+    this->encode = ENCODE_ASCII;
     if (enc == ENCODE_SJIS) {
         INSTRUCTIONS.merge(inst_sjis);
         this->encode = enc;
