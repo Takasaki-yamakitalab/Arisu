@@ -1,8 +1,9 @@
+#include <iostream>
 #include "Arisu/arisu.hpp"
 
 namespace arisu {
 
-void Arisu::set_encode(int id) {
+void Arisu::set_encode(int enc) {
     static std::map<std::string, int> inst_ascii = {
         {"sensei!", INC_PTR},
         {"chibimeidosama!", DEC_PTR},
@@ -34,7 +35,15 @@ void Arisu::set_encode(int id) {
         {"\xe3\x82\xaf\xe3\x82\xa8\xe3\x82\xb9\xe3\x83\x88\xe5\xae\x8c\xe4\xba\x86\xe3\x81\xa7\xe3\x81\x99\xef\xbc\x81", IFN0BACK}, // クエスト完了です！
     };
     INSTRUCTIONS = inst_ascii;
-    if (id == ENCODE_SJIS) INSTRUCTIONS.merge(inst_sjis);
-    if (id == ENCODE_UTF8) INSTRUCTIONS.merge(inst_utf8);
+    if (enc == ENCODE_SJIS) {
+        INSTRUCTIONS.merge(inst_sjis);
+        this->encode = enc;
+        if (this->is_debug) std::cout << "[DEBUG] encode: Shift-JIS" << std::endl;
+    }
+    if (enc == ENCODE_UTF8) {
+        INSTRUCTIONS.merge(inst_utf8);
+        this->encode = enc;
+        if (this->is_debug) std::cout << "[DEBUG] encode: UTF-8" << std::endl;
+    }
 }
 }  // namespace arisu

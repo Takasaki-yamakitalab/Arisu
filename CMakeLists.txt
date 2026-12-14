@@ -16,6 +16,7 @@ set(SRC
     src/core.cpp
     src/instructions_list.cpp
     src/parse.cpp
+    src/tools.cpp
 )
 
 if(MSVC)

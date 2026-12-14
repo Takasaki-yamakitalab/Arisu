@@ -54,8 +54,7 @@ void Arisu::if0jump() {
                 return;
             }
         }
-        std::cerr << "Syntax error: expected \"questkanryoudesu!\" is not exists. (" << this->inst_index << ")"
-                  << std::endl;
+        std::cerr << "Syntax error: expected \"questkanryoudesu!\" is not exists. (" << this->inst_index << ")" << std::endl;
         abort();
     }
 }

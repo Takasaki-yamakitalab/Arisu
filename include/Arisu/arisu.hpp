@@ -24,8 +24,13 @@ constexpr int ENCODE_ASCII = 0;
 constexpr int ENCODE_SJIS = 932;
 constexpr int ENCODE_UTF8 = 65001;
 
+// tools.cpp
+std::wstring sjis2wstring(const std::string& sjis);
+std::string wstring2sjis(const std::wstring& wstr);
+
 class Arisu {
    private:
+    int encode = ENCODE_ASCII;
     int inst_index = 0;
     int data_index = 0;
     std::vector<int> inst;
@@ -52,6 +57,8 @@ class Arisu {
     void ifn0back();
 
     void parse(const std::string& script);
+    void parse_sjis(const std::string& script);
+    void parse_default(const std::string& script);
 };
 
 }  // namespace arisu
